@@ -1,4 +1,4 @@
-# Galaxy Wireless Mirror 1.1.0
+# Galaxy Wireless Mirror 1.1.1
 
 Galaxy Fold6 화면을 Wi-Fi로 Mac에 표시하고 제어하는 독립형 macOS 앱입니다. 기존 USB 자동 미러링 시스템이 설치된 Mac에서는 무선 연결 중 USB 자동 실행을 잠시 멈추고 종료 시 자동 복귀합니다.
 
@@ -6,7 +6,7 @@ Apple Silicon과 Intel Mac을 모두 지원하는 자가 포함형 앱입니다.
 
 ## 가장 쉬운 설치
 
-1. GitHub Releases에서 `Galaxy-Wireless-Mirror-v1.1.0.dmg`를 받습니다.
+1. GitHub Releases에서 `Galaxy-Wireless-Mirror-v1.1.1.dmg`를 받습니다.
 2. DMG를 열고 `간편 설치.command`를 우클릭한 뒤 `열기`를 누릅니다.
 3. 설치가 끝나면 앱이 자동으로 실행됩니다.
 
@@ -32,7 +32,7 @@ Apple Silicon과 Intel Mac을 모두 지원하는 자가 포함형 앱입니다.
 - 120FPS 성능: 120FPS · 1600 · 12Mbps · 10ms
 - 저부하: 45FPS · 1280 · 6Mbps · 30ms
 
-모든 무선 프로필에 UHID 한글 키보드, RAW 오디오, Metal 렌더링, Qualcomm H.264 하드웨어 인코더가 적용됩니다. RAW 오디오는 무선 지터에 견디도록 80ms 버퍼를 사용합니다. 실행 중 프로필을 바꾼 경우 무선 미러링을 종료한 뒤 다시 시작하면 새 설정이 적용됩니다.
+모든 무선 프로필에 UHID 한글 키보드, RAW 오디오, Metal 렌더링, Qualcomm H.264 하드웨어 인코더가 적용됩니다. RAW 오디오는 무선 지터에 견디도록 80ms 버퍼를 사용합니다. 오디오는 `playback + audio-dup` 방식으로 캡처하므로 미러링 중에도 Fold6 스피커 출력이 유지됩니다. 실행 중 프로필을 바꾼 경우 무선 미러링을 종료한 뒤 다시 시작하면 새 설정이 적용됩니다.
 
 앱은 mDNS로 페어링된 기기를 찾고 실제 Android 하드웨어 일련번호가 등록된 Fold6와 일치하는지 확인합니다. USB와 Wi-Fi 연결이 동시에 보여도 USB 기기를 잘못 선택하지 않습니다.
 
@@ -54,4 +54,4 @@ chmod +x build-release.sh Distribution/Install.command
 
 빌드 스크립트는 공식 scrcpy 4.1 macOS 아카이브를 내려받아 고정된 SHA-256으로 검증한 뒤 ARM/Intel 런타임을 앱에 포함합니다. 앱은 포함된 ADB/scrcpy를 우선 사용하고 없으면 기존 시스템 설치본을 사용합니다. 로그는 `~/Library/Logs/galaxy-wireless-mirror.log`에 기록됩니다.
 
-무선 연결이 Wi-Fi 절전으로 끊기지 않도록 미러링 중에는 Fold6 화면을 켜 두고 화면 꺼짐 시간을 임시로 연장합니다. 종료하면 기존 화면 시간 설정으로 자동 복원됩니다. 다음 실행에서는 남아 있는 오프라인 ADB 연결을 제거한 뒤 자동으로 재연결합니다.
+미러링 연결과 종료는 Fold6의 화면 켜짐·꺼짐 및 화면 자동 꺼짐 설정을 변경하지 않습니다. 화면 상태는 휴대폰에서 평소처럼 직접 관리할 수 있습니다. 다음 실행에서는 남아 있는 오프라인 ADB 연결을 제거한 뒤 자동으로 재연결합니다.

@@ -9,7 +9,7 @@ EXTRACT_DIR="$BUILD_DIR/extracted"
 APP_DIR="$BUILD_DIR/Galaxy Wireless Mirror.app"
 STAGING_DIR="$BUILD_DIR/dmg"
 RELEASE_DIR="$PROJECT_DIR/release"
-OUTPUT_DMG="$RELEASE_DIR/Galaxy-Wireless-Mirror-v1.1.0.dmg"
+OUTPUT_DMG="$RELEASE_DIR/Galaxy-Wireless-Mirror-v1.1.1.dmg"
 
 SCRCPY_VERSION="4.1"
 ARM_ARCHIVE="scrcpy-macos-aarch64-v${SCRCPY_VERSION}.tar.gz"
