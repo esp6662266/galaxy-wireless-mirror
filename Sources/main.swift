@@ -383,10 +383,10 @@ private final class WirelessMirrorController {
         ] + profile.arguments + [
             "--audio-codec=raw",
             "--audio-buffer=80",
+            "--audio-source=playback",
+            "--audio-dup",
             "--render-driver=metal",
             "--shortcut-mod=lalt,lsuper",
-            "--screen-off-timeout=86400",
-            "--stay-awake",
             "--window-title", "Galaxy 무선 미러링 · \(profile.title)"
         ]
 
@@ -401,9 +401,6 @@ private final class WirelessMirrorController {
 
         process.terminationHandler = { [weak self] _ in
             guard let self else { return }
-            if let endpoint = self.activeEndpoint {
-                _ = self.runner.run(self.adb, ["-s", endpoint, "shell", "input", "keyevent", "224"])
-            }
             DispatchQueue.main.async {
                 self.finishWirelessSession()
                 self.onStopped?()
@@ -414,31 +411,9 @@ private final class WirelessMirrorController {
             try process.run()
             mirrorProcess = process
             activeEndpoint = serial
-            startDeviceWakeWatcher(serial: serial)
         } catch {
             throw MirrorError.connectionFailed(error.localizedDescription)
         }
-    }
-
-    private func startDeviceWakeWatcher(serial: String) {
-        var serverPID: String?
-
-        for _ in 0..<20 {
-            let result = runner.run(adb, [
-                "-s", serial, "shell",
-                "ps -A -o PID,NAME,ARGS | awk '$2 == \"app_process\" && /com.genymobile.scrcpy.Server/ {print $1; exit}'"
-            ])
-            let value = result.output.trimmingCharacters(in: .whitespacesAndNewlines)
-            if Int32(value) != nil {
-                serverPID = value
-                break
-            }
-            Thread.sleep(forTimeInterval: 0.25)
-        }
-
-        guard let serverPID else { return }
-        let watcher = "setsid sh -c 'while kill -0 \(serverPID) 2>/dev/null; do sleep 1; done; sleep 1; input keyevent 224' >/dev/null 2>&1 </dev/null &"
-        _ = runner.run(adb, ["-s", serial, "shell", watcher])
     }
 }
 
